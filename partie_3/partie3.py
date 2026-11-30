@@ -5,14 +5,14 @@ import random
 import matplotlib.pyplot as plt
 
 
-# Lit le fichier JSON et récupère les objets, la capacité K, la cible V et le nom
+# Lit le fichier JSON et recupere les objets, la capacité K, la cible V et le nom
 def charger_instance(chemin_fichier):
     with open(chemin_fichier, "r", encoding="utf-8") as f:
         data = json.load(f)
     return data["objets"], data["capacite"], data["cible"], data["nom"]
 
 
-# Vérifie si les objets choisis respectent toutes les règles du sac à dos
+# Verification si les objets choisis respectent toutes les règles du sac à dos
 def valider(objets, K, V, indices):
     n = len(objets)
     deja_vus = []
@@ -52,11 +52,11 @@ def qualites(objets, critere="densite", normaliser=True):
         elif critere == "densite":
             scores.append(valeur / poids)
 
-    # Si on ne demande pas de normalisation, on renvoie directement les scores bruts
+    
     if normaliser == False:
         return scores
 
-    # Ramener tous les scores entre 0 et 1 (normalisation min-max)
+    # Ramener tous les scores entre 0 et 1 
     q_min = min(scores)
     q_max = max(scores)
     if q_max == q_min:
@@ -70,20 +70,20 @@ def qualites(objets, critere="densite", normaliser=True):
     return scores_normalises
 
 
-# Choisit un objet parmi les candidats possibles (uniforme, glouton ou softmax)
+# Choisit un objet parmi les candidats possibles 
 def choisir(candidats, rng, scores=None, T=None):
     # Cas 1 : Tirage uniforme (au hasard)
     if scores is None or T is None:
         return rng.choice(candidats)
 
-    # Cas 2 : Glouton pur (T = 0) -> on prend toujours la meilleure note
+    # Glouton pur (T = 0) -> on prend toujours la meilleure note
     if T == 0:
         meilleur_score = -1.0
         for j in candidats:
             if scores[j] > meilleur_score:
                 meilleur_score = scores[j]
 
-        # Garder tous les candidats qui ont cette meilleure note (en cas d'égalité)
+        # Garder tous les candidats qui ont cette meilleure note 
         meilleurs_candidats = []
         for j in candidats:
             if scores[j] == meilleur_score:
@@ -91,7 +91,7 @@ def choisir(candidats, rng, scores=None, T=None):
 
         return rng.choice(meilleurs_candidats)
 
-    # Cas 3 : Softmax (T > 0) -> tirage pondéré selon la température T
+    #  Softmax (T > 0) -> tirage pondéré selon la température T
     if T > 0:
         # Trouver la note max m pour éviter que l'exponentielle soit trop grande
         m = max(scores[j] for j in candidats)
@@ -230,6 +230,6 @@ def executer_partie_3():
     print("ok")
 
 
-# Point d'entrée du programme
+
 if __name__ == "__main__":
     executer_partie_3()
