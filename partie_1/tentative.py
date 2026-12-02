@@ -69,10 +69,10 @@ def charger_instance(nom_fichier):
 
 def choisir_uniformement(candidats, generateur):
     """Choisit uniformément un objet parmi une liste d'indices."""
-    # Bloc : gestion du cas où aucun objet n'est admissible.
+    # Gestion du cas où aucun objet n'est admissible.
     if not candidats:
         return None
-    # Bloc : tirage uniforme effectué par random.choice.
+    # Tirage uniforme effectué par random.choice.
     return generateur.choice(candidats)
 
 
