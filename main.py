@@ -12,6 +12,7 @@ from partie_1.tentative import (
 from partie_1.validation import valider
 from partie_2.qualites import calculer_qualites, glouton
 from partie_2.softmax import calculer_probabilites, selectionner_objet
+from partie_3.partie3 import executer_partie_3
 
 
 
@@ -164,10 +165,11 @@ def menu():
             elif choix == "2":
                 executer_partie_2()
             elif choix == "3":
-                print("le programme de partie 3 n'est pas réalisé")
+                executer_partie_3()
             elif choix == "4":
                 executer_partie_1()
                 executer_partie_2()
+                executer_partie_3()
                 
             elif choix == "5":
                 print("Fin de programme.")

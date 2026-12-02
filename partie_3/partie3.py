@@ -2,7 +2,12 @@ import csv
 import json
 import math
 import random
+from pathlib import Path
+
 import matplotlib.pyplot as plt
+
+
+RACINE = Path(__file__).resolve().parents[1]
 
 
 # Lit le fichier JSON et recupere les objets, la capacité K, la cible V et le nom
@@ -152,7 +157,8 @@ def tentative(objets, K, V, rng, scores=None, T=None):
 # Lance toutes les expériences de la Partie 3 sur compromis_10
 def executer_partie_3():
     # Charger l'instance et calculer les densités normalisées
-    objets, K, V, nom = charger_instance("../instances/compromis_10.json")
+    instance_path = RACINE / "instances" / "compromis_10.json"
+    objets, K, V, nom = charger_instance(instance_path)
     scores_norm = qualites(objets, critere="densite", normaliser=True)
 
     graines = [101, 202, 303]
@@ -170,6 +176,7 @@ def executer_partie_3():
     ]
 
     lignes_csv = []
+    resultats = {}
     taux_uniforme = 0.0
     temperatures_courbe = []
     taux_courbe = []
@@ -200,8 +207,10 @@ def executer_partie_3():
                 taux_graine
             ])
 
-        # Calculer le pourcentage global sur 900 essais (3 x 300)
-        taux_moyen = (total_succes / 900) * 100
+        # Calculer le taux global sur l'ensemble des graines
+        total_tentatives = len(graines) * nb_tentatives
+        resultats[(nom_reglage, temp)] = (total_succes, total_tentatives)
+        taux_moyen = total_succes / total_tentatives * 100
 
         # Garder les valeurs pour tracer la courbe
         if temp is None:
@@ -210,8 +219,36 @@ def executer_partie_3():
             temperatures_courbe.append(temp)
             taux_courbe.append(taux_moyen)
 
+    # Afficher les taux globaux de toutes les stratégies
+    print("\nTaux de succès globaux")
+    meilleur_taux = -1.0
+    meilleure_temperature = None
+    for (strategie, temperature), (succes, tentatives) in resultats.items():
+        taux = succes / tentatives * 100
+        if strategie == "uniforme":
+            nom_strategie = "Uniforme"
+        elif strategie == "glouton":
+            nom_strategie = "Glouton densité"
+        else:
+            nom_strategie = f"Softmax T={temperature:g}"
+        print(f"- {nom_strategie} : {taux:.2f} %")
+
+        if strategie == "softmax" and taux > meilleur_taux:
+            meilleur_taux = taux
+            meilleure_temperature = temperature
+
+    if meilleure_temperature is not None:
+        print(
+            f"Meilleur réglage : Softmax T={meilleure_temperature:g} "
+            f"({meilleur_taux:.2f} %)"
+        )
+
+    dossier_resultats = RACINE / "resultats"
+    dossier_resultats.mkdir(parents=True, exist_ok=True)
+
     # Enregistrer toutes les mesures dans le fichier CSV
-    with open("resultats_compromis_10.csv", "w", newline="", encoding="utf-8") as f:
+    fichier_csv = dossier_resultats / "resultats_compromis_10.csv"
+    with open(fichier_csv, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["instance", "reglage", "temperature", "graine", "tentatives", "succes", "taux_succes"])
         writer.writerows(lignes_csv)
@@ -226,8 +263,11 @@ def executer_partie_3():
     plt.xticks(temperatures_courbe, [str(t) for t in temperatures_courbe])
     plt.grid(True)
     plt.legend()
-    plt.savefig("courbe_temperature.png")
-    print("ok")
+    fichier_graphique = dossier_resultats / "courbe_temperature.png"
+    plt.savefig(fichier_graphique)
+    plt.close()
+    print(f"Résultats enregistrés dans : {fichier_csv}")
+    print(f"Courbe de température enregistrée dans : {fichier_graphique}")
 
 
 

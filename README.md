@@ -1,9 +1,9 @@
 Partie 3 : 
--Commande d'exécution :`python partie3.py`
+-Commande d'exécution :`python main.py`, puis choisir l'option 3
 -Instance :compromis_10
 -Graines utilisées :`101`, `202`, `303`
 -Budget :`300` tentatives par graine 
--Fichiers générés :resultats_compromis_10.csv et courbe_temperature.png
+-Fichiers générés dans `resultats/` :`resultats_compromis_10.csv` et `courbe_temperature.png`
 
  Explication du meilleur réglage (T = 0,15)
 
