@@ -1,4 +1,3 @@
-<<<<<<< HEAD:README.md
 # Sac-A-Dos-ISPM
 
 ## Présentation
