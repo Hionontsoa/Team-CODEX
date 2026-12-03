@@ -74,9 +74,7 @@ P_i = a_i / somme(a_j)
 À température positive, un seul tirage uniforme parcourt les probabilités cumulées.
 
 ## Partie 3
-=======
-Partie 3 :  
->>>>>>> e9b7839ecf5497664f750eadfb2f974a9b3dca20:RENDU_README.md
+
 -Commande d'exécution :`python main.py`, puis choisir l'option 3
 -Instance :compromis_10
 -Graines utilisées :`101`, `202`, `303`
