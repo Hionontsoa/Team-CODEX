@@ -1,3 +1,4 @@
+<<<<<<< HEAD:README.md
 # Sac-A-Dos-ISPM
 
 ## Présentation
@@ -74,11 +75,14 @@ P_i = a_i / somme(a_j)
 À température positive, un seul tirage uniforme parcourt les probabilités cumulées.
 
 ## Partie 3
+=======
+Partie 3 :  
+>>>>>>> e9b7839ecf5497664f750eadfb2f974a9b3dca20:RENDU_README.md
 -Commande d'exécution :`python main.py`, puis choisir l'option 3
 -Instance :compromis_10
 -Graines utilisées :`101`, `202`, `303`
 -Budget :`300` tentatives par graine 
--Fichiers générés dans `resultats/` :`resultats_compromis_10.csv` et `courbe_temperature.png`
+-Fichiers genérés dans `resultats/` :`resultats_compromis_10.csv` et `courbe_temperature.png`
 
  Explication du meilleur réglage (T = 0,15)
 
